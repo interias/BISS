@@ -134,7 +134,8 @@ export function Dock({
   onCombo: (combo: Combo) => void;
   onComboHold: (combo: Combo) => void;
   onNewCombo: () => void;
-  onRecent: (food: FoodSummary) => void;
+  /** Logs the food with the grams of its chip. */
+  onRecent: (food: FoodSummary, grams: number) => void;
   onSearch: () => void;
   /** Without speech recognition in the browser there is no microphone (ADR-0013). */
   onDictate?: () => void;
@@ -157,7 +158,8 @@ export function Dock({
           +
           <ComboMark />
         </button>
-        {chips.map(({ combo, food }) => {
+        {chips.map((chip) => {
+          const { combo, food } = chip;
           if (combo) {
             return (
               <ComboChip
@@ -170,14 +172,15 @@ export function Dock({
             );
           }
           const name = shortName(food.name);
-          const grams = food.standard_serving.grams;
+          // The amount last logged, else the standard serving: what the backend sends.
+          const grams = chip.grams;
           return (
             <button
               key={`food-${food.id}`}
               type="button"
               aria-label={`${name} ${fmtGrams(grams)} g`}
               title={food.name}
-              onClick={() => onRecent(food)}
+              onClick={() => onRecent(food, grams)}
               aria-busy={pending === `food-${food.id}` || undefined}
               // An own recipe in the accent colour, a scanned product in turquoise, as in the search.
               className={cn(

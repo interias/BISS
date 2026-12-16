@@ -500,7 +500,8 @@ export type ComboItemWrite = { food_id: number; grams: number };
 export const getCombos = () => request<Combo[]>("/combos");
 
 /** A chip of the dock: a recent food or a Schnellzugriff. */
-export type Chip = { food: FoodSummary; combo: null } | { food: null; combo: Combo };
+/** A food chip logs `grams`: the amount last logged, else the standard serving. */
+export type Chip = { food: FoodSummary; combo: null; grams: number } | { food: null; combo: Combo };
 
 /** Every Schnellzugriff and the recent foods in one row, the latest used first (SPEC 3). */
 export const getChips = () => request<Chip[]>("/chips");

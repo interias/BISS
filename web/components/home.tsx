@@ -337,9 +337,9 @@ export function Home() {
     deleteEntry(entryId).then(reload).catch(fail);
   };
 
-  const logRecent = async (food: FoodSummary) => {
-    // Only the food: the backend takes the standard serving and the suggested meal.
-    const entry = await createEntry({ food_id: food.id, ...when() });
+  const logRecent = async (food: FoodSummary, grams: number) => {
+    // The grams the chip shows; the backend takes the suggested meal.
+    const entry = await createEntry({ food_id: food.id, grams, ...when() });
     // Said at once, the day with its new totals follows.
     show(loggedText(shortName(food.name), entry.macros.kcal), undo(entry.id));
     await reload();
@@ -707,7 +707,7 @@ export function Home() {
           onCombo={(combo) => once(`combo-${combo.id}`, () => tapCombo(combo))}
           onComboHold={(combo) => setSheet({ kind: "combo", combo })}
           onNewCombo={() => setSheet({ kind: "combo" })}
-          onRecent={(food) => once(`food-${food.id}`, () => logRecent(food))}
+          onRecent={(food, grams) => once(`food-${food.id}`, () => logRecent(food, grams))}
           onSearch={() => setSheet({ kind: "search" })}
           onDictate={dictation ? dictate : undefined}
         />

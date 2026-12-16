@@ -98,7 +98,7 @@ Layout, Farben, Schriften und Abläufe folgen dem Prototyp. Die Design-Tokens au
   - Ein Schnellzugriff, der noch nie eingetragen wurde, steht hinter allen verwendeten Chips, in der Reihenfolge des Anlegens.
   - Jeder Chip hat zwei Zeilen: oben der Name, unten klein „<Gramm> g · <kcal> kcal“.
   - Lange Namen enden nach etwa 14 Zeichen mit „…“. Der volle Name steht im Tooltip und für Screenreader.
-- **Zuletzt-Chip:** Ein Tap trägt die Standardportion ein. Danach erscheint der Toast „<Name> eingetragen · X kcal“ mit „Rückgängig“ für 3 s.
+- **Zuletzt-Chip:** Ein Tap trägt die zuletzt eingetragene Menge ein (nur Einzeleinträge, wie im Mengen-Sheet), sonst die Standardportion. Der Chip zeigt diese Menge. Danach erscheint der Toast „<Name> eingetragen · X kcal“ mit „Rückgängig“ für 3 s.
 - **Schnellzugriff** (E8, [ADR-0010](adr/0010-combo-template.md)):
   - Die Chips stehen in der Zuletzt-Reihe zwischen den Zuletzt-Chips (siehe „Chips im Dock“), farbig abgesetzt mit zwei gestapelten Quadraten. Unten stehen die Summe der Gramm und der kcal.
   - Ein Tap trägt alle Zutaten als Gruppe ein. Der Toast „<Name> eingetragen · X kcal“ bietet „Rückgängig“ für 3 s und entfernt dann die ganze Gruppe.
@@ -135,7 +135,8 @@ Layout, Farben, Schriften und Abläufe folgen dem Prototyp. Die Design-Tokens au
   - Bild, Quelle, Name und Marke.
   - Gramm mit ±. Ein Tap auf die Zahl öffnet die Zifferntastatur. Was getippt ist, bleibt stehen (12,5 g einer Portion bleiben 12,5 g); außerhalb von 1 bis 10.000 g ist „Eintragen“ grau und darüber steht „Eine Menge von 1 bis 10.000 g.“, statt still etwas anderes zu speichern. Eine negative Zahl gilt als 0. Gramm stehen überall mit bis zu einer Nachkommastelle.
   - Ein neuer Eintrag beginnt mit der zuletzt eingetragenen Menge des Lebensmittels, sonst mit der Standardportion.
-  - Portions-Chips: Ein Tap setzt die Portion, jeder weitere Tap legt eine dazu. Der gewählte Chip zeigt seine Anzahl schon ab eins („1 × 1 Ei (M) · 55 g“, „2 × 1 Ei (M) · 110 g“), damit das Dazulegen nicht überrascht. Passt die Menge zu mehreren Portionen, ist nur ein Chip gewählt: die Standardportion, sonst die erste passende. Ab zwei Portionen steht ein „−“ vor dem Chip und nimmt eine weg.
+  - Portions-Chips: Ein Tap setzt die Portion, jeder weitere Tap legt eine dazu. Der gewählte Chip zeigt seine Anzahl schon ab eins („1 × 1 Ei (M) · 55 g“, „2 × 1 Ei (M) · 110 g“), damit das Dazulegen nicht überrascht. Passt die Menge zu mehreren Portionen, ist nur ein Chip gewählt: die Standardportion, sonst die erste passende. Ab zwei Portionen steht ein „−“ hinter dem Chip und nimmt eine weg.
+  - Die Portions- und „zuletzt“-Chips stehen linksbündig in einer Reihe, die seitlich scrollt. Wächst der gewählte Chip beim Tippen, bricht nichts um und der Chip bleibt unter dem Finger: Der nächste Tap an derselben Stelle trifft wieder ihn.
   - „zuletzt“-Chips: die bis zu drei zuletzt eingetragenen Mengen, die keine Portion sind. Es zählen nur Einzeleinträge, keine Zutaten eines Tellers oder Schnellzugriffs.
   - kcal/E/K/F live.
   - „Eintragen · X kcal“, im Bearbeitungsmodus „Speichern“ und „Entfernen“. „Entfernen“ fragt nicht nach; der Toast „<Name> entfernt“ bietet „Rückgängig“ und legt den Eintrag mit Menge, Mahlzeit und Zeit neu an, in seinem Gericht, solange es das gibt.
@@ -234,7 +235,7 @@ REST unter `/api/v1` auf Port 2478. Das OpenAPI-Schema wird erzeugt und ist die 
 | POST | `/entries/group` | Gericht eintragen: ein Eintrag je Zutat mit gemeinsamer `group_id` |
 | PATCH / DELETE | `/entries/group/{id}` | Mahlzeit oder Name aller Einträge des Gerichts ändern, alle entfernen |
 | GET | `/recent` | Zuletzt-Chips: Lebensmittel nach Nutzung und Aktualität, mit Standardportion |
-| GET | `/chips` | Chip-Reihe des Dock: alle Schnellzugriffe und die Lebensmittel von `/recent`, das zuletzt verwendete zuerst, nie eingetragene Schnellzugriffe am Ende; je Eintrag `food` oder `combo` |
+| GET | `/chips` | Chip-Reihe des Dock: alle Schnellzugriffe und die Lebensmittel von `/recent`, das zuletzt verwendete zuerst, nie eingetragene Schnellzugriffe am Ende; je Eintrag `food` oder `combo`, beim Lebensmittel mit `grams`: die zuletzt eingetragene Menge, sonst die Standardportion |
 | GET | `/combos` | Schnellzugriffe nach `position`, je Zutat Lebensmittel, Gramm und Makros, dazu die Summe und `last_used` (neueste Gruppe mit seinem Namen, sonst `null`) (E8) |
 | POST | `/combos` | Schnellzugriff anlegen: `name` und `items` oder `group_id` einer Gruppe im Tagebuch (E8) |
 | PATCH / DELETE | `/combos/{id}` | Name ändern oder alle Zutaten ersetzen, entfernen (E8) |
