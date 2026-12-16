@@ -7,7 +7,7 @@ import { Dock, HOLD_MS } from "./dock";
 afterEach(() => vi.useRealTimers());
 
 const comboChip = (combo: Combo): Chip => ({ food: null, combo });
-const foodChip = (food: FoodSummary): Chip => ({ food, combo: null });
+const foodChip = (food: FoodSummary): Chip => ({ food, combo: null, grams: food.standard_serving.grams });
 
 function renderDock() {
   const actions = {
@@ -48,6 +48,24 @@ test("a chip shows the name above grams and kcal", () => {
   expect(chip).toHaveTextContent("Kaffee205 g · 24 kcal");
   const recent = screen.getByRole("button", { name: "Banane roh 120 g" });
   expect(recent).toHaveTextContent("Banane roh120 g · 112 kcal");
+});
+
+test("a recent chip shows and logs the grams the backend sends, not the standard serving", () => {
+  const onRecent = vi.fn();
+  render(
+    <Dock
+      chips={[{ food: banana, combo: null, grams: 240 }]}
+      onCombo={vi.fn()}
+      onComboHold={vi.fn()}
+      onNewCombo={vi.fn()}
+      onRecent={onRecent}
+      onSearch={vi.fn()}
+    />,
+  );
+  const chip = screen.getByRole("button", { name: "Banane roh 240 g" });
+  expect(chip).toHaveTextContent("Banane roh240 g · 223 kcal");
+  fireEvent.click(chip);
+  expect(onRecent).toHaveBeenCalledWith(banana, 240);
 });
 
 test("long names are cut to about 14 characters, the full name stays in the label", () => {

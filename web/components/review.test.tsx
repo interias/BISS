@@ -71,7 +71,7 @@ test("+ Nachtragen logs on that day, says so and Rückgängig removes it", async
   expect(calls.find((c) => c.method === "POST")).toEqual({
     method: "POST",
     url: "/api/v1/entries",
-    body: { food_id: 7, eaten_at: "2026-10-27T12:30:00.000Z" },
+    body: { food_id: 7, grams: 120, eaten_at: "2026-10-27T12:30:00.000Z" },
   });
   const diary = screen.getByRole("region", { name: "Tagebuch" });
   expect(await within(diary).findByText("Banane roh")).toBeInTheDocument();

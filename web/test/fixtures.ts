@@ -509,7 +509,7 @@ export function fakeApi({
     if (url === "/api/v1/recent") return json([banana, riceDetail]);
     // As the backend: the recent foods, then the combos never logged (all of the fake's).
     if (url === "/api/v1/chips") {
-      const foods = [banana, riceDetail].map((food) => ({ food, combo: null }));
+      const foods = [banana, riceDetail].map((food) => ({ food, combo: null, grams: food.standard_serving.grams }));
       return json([...foods, ...saved.map((combo) => ({ food: null, combo }))]);
     }
     if (url === "/api/v1/foods/suggestions") {

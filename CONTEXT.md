@@ -9,7 +9,7 @@ Fachbegriffe von BISS. Im Code gilt der englische Bezeichner.
 | Overlay | `overridden` | Eigene Änderungen an Feldern eines Quell-Lebensmittels. Updates aus der Quelle überschreiben sie nie |
 | Portion | `serving` | Benannte Menge in Gramm, z. B. „1 Becher = 200 g“ |
 | Herkunft der Portion | `origin` | `package` (Packung), `estimated` (geschätzt), `own` (eigene). Eine geänderte `package`- oder `estimated`-Portion wird zu `own` |
-| Standardportion | `is_default` | Die Portion, die ein Zuletzt-Chip einträgt |
+| Standardportion | `is_default` | Die Portion, mit der ein Lebensmittel beginnt, solange es nie einzeln eingetragen wurde |
 | Eintrag | `entry` | Gegessene Menge eines Lebensmittels mit Mahlzeit, Zeitpunkt und Makro-Snapshot |
 | Mahlzeit | `meal` | `breakfast`, `lunch`, `snack`, `dinner` (Frühstück, Mittag, Snack, Abend). Das Backend setzt sie nach Uhrzeit; die App zeigt sie nicht |
 | Tagebuch | `rows` | Einträge und Gerichte eines Tages als eine Liste, neueste zuerst |
@@ -22,7 +22,7 @@ Fachbegriffe von BISS. Im Code gilt der englische Bezeichner.
 | Statistik | `stats` | Der Reiter mit dem Rückblick auf eine Woche oder einen Monat. Es zählen abgeschlossene Tage mit Einträgen |
 | Nachtragen | `backfill` | Eintragen auf einen früheren Tag. Erst „+ Nachtragen“ zeigt dort das Dock |
 | Einstellungen | `settings` | Der Reiter mit Tageszielen, Toleranz und bisherigen Zielen |
-| Zuletzt-Chip | `recent` | Lebensmittel im Dock, ein Tap trägt die Standardportion ein |
+| Zuletzt-Chip | `recent` | Lebensmittel im Dock, ein Tap trägt die zuletzt eingetragene Menge ein, sonst die Standardportion |
 | Wirt | `suggest` | Die Vorhersage der leeren Suche: Wie der Wirt einer Stammkneipe, der morgens den Kaffee und abends das Bier hinstellt, rät er den nächsten Eintrag aus Häufigkeit, Uhrzeit und dem eben Eingetragenen |
 | Etikett | `label` | Foto der Nährwerttabelle. Es wird ausgelesen und ist das erste Produktfoto des neuen Lebensmittels |
 | Teller | `plate` | Foto eines Gerichts. Eingetragen wird es zu einem Rezept mit einer Portion, den erkannten Zutaten und dem Foto als Produktfoto |

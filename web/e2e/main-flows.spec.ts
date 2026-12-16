@@ -15,8 +15,8 @@ test.afterEach(async () => {
   await entries.cleanup();
 });
 
-test("a recent chip logs the standard serving, Rückgängig removes it", async ({ page }) => {
-  await entries.create(bananaId, 120, "snack"); // makes the banana a recent food
+test("a recent chip logs the amount last logged, Rückgängig removes it", async ({ page }) => {
+  await entries.create(bananaId, 240, "snack"); // makes the banana a recent food
   await page.goto("/");
   const diary = page.getByRole("region", { name: "Tagebuch" });
   const bananas = diary.getByRole("button", { name: /Banane roh/ });
@@ -26,10 +26,10 @@ test("a recent chip logs the standard serving, Rückgängig removes it", async (
 
   const chip = page
     .getByRole("group", { name: "Zuletzt gegessen" })
-    .getByRole("button", { name: /^Banane roh\s*120 g$/ });
+    .getByRole("button", { name: /^Banane roh\s*240 g$/ });
   const created = await entryIdFrom(page, "POST", /^\/api\/v1\/entries$/, () => chip.click());
   entries.track(created.id);
-  expect(created.grams).toBe(120); // the standard serving, chosen by the backend
+  expect(created.grams).toBe(240); // the amount last logged, not the standard serving of 120 g
 
   await expect(page.getByRole("status")).toContainText(/Banane roh eingetragen · \d+ kcal/);
   await expect(diary.locator(`[data-entry-id="${created.id}"]`)).toBeVisible();
@@ -67,6 +67,30 @@ test("searching banane and logging 120 g shows the entry on top of the diary", a
   await expect(diary.getByText("Frühstück")).toHaveCount(0);
   await expect(entry).toContainText("Banane roh");
   await expect(entry).toContainText("120 g");
+});
+
+test("a serving chip stays under the finger while each tap adds one more", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Lebensmittel suchen" }).click();
+  const sheet = page.getByRole("dialog");
+  await sheet.getByRole("textbox", { name: "Suchen" }).fill("banane");
+  await sheet.getByRole("button", { name: /^Banane roh/ }).first().click();
+  const chip = sheet.getByTestId("serving-chips").getByRole("button").first();
+  const spot = (await chip.boundingBox())!;
+  const amount = sheet.getByRole("spinbutton", { name: "Menge" });
+
+  let before = await amount.inputValue();
+  for (let tap = 0; tap < 4; tap++) {
+    // Always the same spot on the screen, as a quick thumb taps.
+    await page.mouse.click(spot.x + 12, spot.y + spot.height / 2);
+    await expect(amount).not.toHaveValue(before);
+    before = await amount.inputValue();
+    await expect(chip).toHaveAttribute("aria-pressed", "true");
+    // Neither a wrap nor the "−" moves the chip: the next tap hits it again.
+    const now = (await chip.boundingBox())!;
+    expect([now.x, now.y]).toEqual([spot.x, spot.y]);
+  }
+  await expect(chip).toContainText(/\d+ × /);
 });
 
 test("the empty search lists the foods last used; one of them is logged within the budget", async ({ page }) => {

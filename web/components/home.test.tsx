@@ -27,7 +27,7 @@ test("shows the header date of the backend's day and one diary without meals", a
   expect(screen.getByRole("button", { name: /Kamera/ })).toBeInTheDocument();
 });
 
-test("a recent chip sends only the food, Rückgängig deletes the new entry", async () => {
+test("a recent chip sends the food with the grams it shows, Rückgängig deletes the new entry", async () => {
   const { calls } = fakeApi();
   render(<Home />);
   const chips = await screen.findByRole("group", { name: "Zuletzt gegessen" });
@@ -36,7 +36,7 @@ test("a recent chip sends only the food, Rückgängig deletes the new entry", as
   // ADR-0003: no grams, no meal; the backend picks the standard serving and the meal.
   await screen.findByText("Banane roh eingetragen · 112 kcal");
   const post = calls.find((c) => c.method === "POST");
-  expect(post).toEqual({ method: "POST", url: "/api/v1/entries", body: { food_id: 7 } });
+  expect(post).toEqual({ method: "POST", url: "/api/v1/entries", body: { food_id: 7, grams: 120 } });
   const diary = screen.getByRole("region", { name: "Tagebuch" });
   expect(within(diary).getByText("Banane roh")).toBeInTheDocument();
   expect(screen.getByTestId("kcal-total")).toHaveTextContent("112");

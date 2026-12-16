@@ -207,7 +207,28 @@ def test_chips_mix_combos_and_recent_foods_by_last_use(
     assert names[5:] == ["Banane roh", "Neu"]
     assert chips[0]["combo"] is None
     assert chips[0]["food"]["standard_serving"] == {"label": "100 g", "grams": 100, "origin": None}
-    assert chips[-1] == {"food": None, "combo": never}
+    assert chips[-1] == {"food": None, "combo": never, "grams": None}
+
+
+def test_a_food_chip_logs_the_amount_last_logged_else_the_standard_serving(
+    client: TestClient, session: Session
+) -> None:
+    egg = add_food(session, "Ei")
+    add_serving(session, egg, "1 Ei (M)", 55)
+    bread = add_food(session, "Brot")
+    add_serving(session, bread, "1 Scheibe", 50)
+    for grams, hour in ((55, "06"), (165, "07")):
+        body = {"food_id": egg.id, "grams": grams, "eaten_at": f"2026-10-29T{hour}:00:00+01:00"}
+        assert client.post("/api/v1/entries", json=body).status_code == 201
+    # The amounts of a Schnellzugriff are no choice for the food (foods.last_grams).
+    items = [{"food_id": egg.id, "grams": 30}, {"food_id": bread.id, "grams": 80}]
+    stulle = client.post(COMBOS, json={"name": "Stulle", "items": items}).json()
+    client.post(f"{COMBOS}/{stulle['id']}/log", json={"eaten_at": EATEN})
+
+    chips = client.get("/api/v1/chips").json()
+
+    grams = {chip["food"]["name"]: chip["grams"] for chip in chips if chip["food"]}
+    assert grams == {"Ei": 165, "Brot": 50}
 
 
 def test_log_without_time_takes_now(client: TestClient, session: Session) -> None:

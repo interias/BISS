@@ -85,7 +85,8 @@ const CHIP =
  * A new entry starts with the amount last logged of the food, else with its standard
  * serving. A tap on the chip of a serving sets it, each further tap adds one more; the chosen
  * chip shows its count from one on ("1 × 1 Ei", "2 × 1 Ei"), so the adding is no surprise;
- * from two servings on a − in front of the chip takes one away.
+ * from two servings on a − behind the chip takes one away. The chips stand in one row that
+ * scrolls, so a growing chip never wraps and moves away from the finger.
  * The amounts last logged that are no serving stand behind the servings as "zuletzt".
  */
 export function AmountForm({
@@ -159,21 +160,16 @@ export function AmountForm({
       <IngredientGrams large grams={grams} max={ENTRY_MAX_GRAMS} onChange={setGrams} />
 
       {food.servings.length + last.length > 0 && (
-        <div className="mb-[18px] flex flex-wrap justify-center gap-2">
+        // One row from the left that scrolls sideways: a chip that grows under the finger
+        // only pushes what stands right of it, so the next tap hits the same chip.
+        <div
+          data-testid="serving-chips"
+          className="biss-no-scrollbar -mx-5 mb-[18px] flex gap-2 overflow-x-auto px-5"
+        >
           {food.servings.map((serving) => {
             const count = serving === chosen ? servingCount(grams, serving.grams) : 0;
             return (
               <span key={`${serving.label}-${serving.grams}`} className="inline-flex flex-none items-center gap-1">
-                {count > 1 && (
-                  <button
-                    type="button"
-                    aria-label={`${serving.label} abziehen`}
-                    onClick={() => setGrams(servingsGrams(count - 1, serving.grams))}
-                    className="size-[34px] rounded-full border border-primary bg-surface-2 text-[17px] leading-none font-bold"
-                  >
-                    −
-                  </button>
-                )}
                 <button
                   type="button"
                   onClick={() => setGrams(servingsGrams(count + 1, serving.grams))}
@@ -181,12 +177,23 @@ export function AmountForm({
                   className={cn(CHIP, count > 0 && "border-primary bg-accent")}
                 >
                   {/* "1 ×" on the chosen chip says that the next tap makes it "2 ×". */}
-                  {count > 0 && `${count} × `}
+                  {count > 0 && <span className="tabular-nums">{`${count} × `}</span>}
                   {serving.label}
                   <small className="font-medium text-muted-foreground tabular-nums">
                     {fmtGrams(servingsGrams(count || 1, serving.grams))} g
                   </small>
                 </button>
+                {/* Behind the chip, so it does not move the chip when it appears. */}
+                {count > 1 && (
+                  <button
+                    type="button"
+                    aria-label={`${serving.label} abziehen`}
+                    onClick={() => setGrams(servingsGrams(count - 1, serving.grams))}
+                    className="size-[34px] flex-none rounded-full border border-primary bg-surface-2 text-[17px] leading-none font-bold"
+                  >
+                    −
+                  </button>
+                )}
               </span>
             );
           })}

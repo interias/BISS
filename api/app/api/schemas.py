@@ -107,6 +107,11 @@ class Chip(BaseModel):
 
     food: FoodSummary | None = None
     combo: "Combo | None" = None
+    grams: float | None = Field(
+        default=None,
+        description="for a food: what a tap logs, the amount last logged as a single entry, "
+        "else the standard serving",
+    )
 
 
 class Suggestions(BaseModel):

@@ -8,7 +8,7 @@ from app.api.deps import NowDep, SessionDep
 from app.barcode import chain
 from app.barcode.gtin import InvalidGtin
 from app.models import Food
-from app.services import combos, entries
+from app.services import combos, entries, foods
 from app.services.combos import ComboView
 from app.services.entries import NotFound
 
@@ -142,10 +142,14 @@ def recent(session: SessionDep) -> list[schemas.FoodSummary]:
 def chips(session: SessionDep) -> list[schemas.Chip]:
     """The chip row of the dock after "+ Schnellzugriff" and the cookbook: every
     Schnellzugriff and the recent foods of /recent, the latest used first; a Schnellzugriff
-    never logged follows the used chips."""
+    never logged follows the used chips. A food chip logs the amount last logged, as the
+    amount sheet starts with it."""
     return [
         schemas.Chip(combo=convert.combo(chip))
         if isinstance(chip, ComboView)
-        else schemas.Chip(food=convert.food_summary(*chip))
+        else schemas.Chip(
+            food=convert.food_summary(*chip),
+            grams=next(iter(foods.last_grams(session, chip[0].id, limit=1)), chip[1].grams),
+        )
         for chip in combos.dock_chips(session)
     ]
