@@ -33,12 +33,12 @@ def test_entry_with_amount_meal_and_time(client: TestClient, session: Session) -
     assert entry["macros"] == {"kcal": 222.0, "protein": 8.1, "carbs": 35.2, "fat": 4.2}
 
 
-def test_entry_at_half_past_three_counts_for_the_previous_day(
+def test_entry_at_half_past_three_counts_for_its_calendar_day(
     client: TestClient, session: Session
 ) -> None:
     food = add_food(session, "Pizza")
     entry = post(client, food_id=food.id, grams=100, eaten_at="2026-10-28T03:30:00+01:00").json()
-    assert entry["day"] == "2026-10-27"
+    assert entry["day"] == "2026-10-28"
     assert entry["meal"] == "breakfast"  # 03:30 is before 10:30
 
 

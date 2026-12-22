@@ -122,11 +122,11 @@ def test_get_food_returns_the_food_with_servings(
 def test_list_entries_returns_the_days_of_the_range(server: MCPServer, session: Session) -> None:
     food = add_food(session, "Reis gekocht", kcal=130)
     for moment in (
-        "2026-10-27T23:00:00+01:00",  # the 27th
-        "2026-10-28T03:30:00+01:00",  # still the 27th
-        "2026-10-28T12:00:00+01:00",
-        "2026-10-29T03:59:00+01:00",  # still the 28th
-        "2026-10-29T04:00:00+01:00",  # the 29th
+        "2026-10-27T12:00:00+01:00",  # the 27th
+        "2026-10-27T23:59:00+01:00",  # still the 27th
+        "2026-10-28T00:00:00+01:00",  # the 28th
+        "2026-10-28T23:59:00+01:00",  # still the 28th
+        "2026-10-29T00:00:00+01:00",  # the 29th
     ):
         eaten_at = datetime.fromisoformat(moment)
         session.add(
@@ -146,7 +146,7 @@ def test_list_entries_returns_the_days_of_the_range(server: MCPServer, session: 
 
     listed = call(server, "list_entries", first="2026-10-28", last="2026-10-28")
     assert [e["day"] for e in listed] == ["2026-10-28", "2026-10-28"]
-    assert [datetime.fromisoformat(e["eaten_at"]).hour for e in listed] == [11, 2]  # UTC, by time
+    assert [datetime.fromisoformat(e["eaten_at"]).hour for e in listed] == [23, 22]  # UTC, by time
     assert listed[0]["food"]["name"] == "Reis gekocht"
     assert len(call(server, "list_entries", first="2026-10-27", last="2026-10-29")) == 5
     assert call(server, "list_entries", first="2026-10-29", last="2026-10-28") == []

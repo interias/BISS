@@ -37,12 +37,12 @@ def week(session: Session) -> None:
     bowl = (uuid4(), "Bowl")
     add_entry(session, rice, "2026-11-02T12:00:00+01:00", 400, protein=30, group=bowl)
     add_entry(session, oats, "2026-11-02T12:00:00+01:00", 200, protein=20, group=bowl)
-    # Wednesday: 1,000 kcal against its own goal of 1,100, the apple after midnight.
+    # Wednesday: 1,000 kcal against its own goal of 1,100, the apple late at night.
     add_entry(session, oats, "2026-11-04T15:00:00+01:00", 300, protein=10)
     bowl = (uuid4(), "Bowl")
     add_entry(session, rice, "2026-11-04T19:00:00+01:00", 500, group=bowl)
     add_entry(session, oats, "2026-11-04T19:00:00+01:00", 100, group=bowl)
-    add_entry(session, apple, "2026-11-05T01:00:00+01:00", 100)
+    add_entry(session, apple, "2026-11-04T23:00:00+01:00", 100)
     # Today counts nowhere.
     add_entry(session, oats, "2026-11-05T08:00:00+01:00", 999, protein=99)
     at("2026-11-05T12:00:00+01:00")

@@ -25,8 +25,8 @@ def test_day_sums_entries_by_meal(client: TestClient, session: Session) -> None:
     log(client, oats.id, 60, "breakfast", "2026-10-28T07:12:00+01:00")
     log(client, rice.id, 200, "lunch", "2026-10-28T12:40:00+01:00")
     log(client, oats.id, 40, "lunch", "2026-10-28T12:30:00+01:00")
-    log(client, rice.id, 100, "dinner", "2026-10-29T03:30:00+01:00")  # still the 28th
-    log(client, rice.id, 100, "dinner", "2026-10-29T04:00:00+01:00")  # the 29th
+    log(client, rice.id, 100, "dinner", "2026-10-28T23:59:00+01:00")  # still the 28th
+    log(client, rice.id, 100, "dinner", "2026-10-29T00:00:00+01:00")  # the 29th
 
     day = client.get("/api/v1/days/2026-10-28").json()
 
@@ -76,14 +76,14 @@ def test_today_is_the_current_day(client: TestClient) -> None:
     assert day["suggested_meal"] == "lunch"
 
 
-def test_today_before_four_is_the_previous_day(client: TestClient, session: Session) -> None:
+def test_today_changes_at_midnight(client: TestClient, session: Session) -> None:
     food = add_food(session, "Reis gekocht", kcal=130, protein=2.7, carbs=28, fat=0.3)
     log(client, food.id, 100, "dinner", "2026-10-28T23:10:00+01:00")
-    fix_clock("2026-10-29T03:30:00+01:00")
+    fix_clock("2026-10-28T23:59:00+01:00")
     day = client.get("/api/v1/days/today").json()
     assert day["date"] == "2026-10-28"
     assert day["totals"]["kcal"] == 130
-    fix_clock("2026-10-29T04:00:00+01:00")
+    fix_clock("2026-10-29T00:00:00+01:00")
     assert client.get("/api/v1/days/today").json()["date"] == "2026-10-29"
 
 
@@ -134,7 +134,7 @@ def test_range_has_every_day_with_totals_goal_and_entries(
 ) -> None:
     food = add_food(session, "Reis gekocht")
     add_entry(session, food, "2026-10-28T08:00:00+01:00", 500, protein=20, carbs=60, fat=10)
-    add_entry(session, food, "2026-10-29T02:00:00+01:00", 300.04, protein=5)  # still the 28th
+    add_entry(session, food, "2026-10-28T23:59:00+01:00", 300.04, protein=5)  # still the 28th
     add_entry(session, food, "2026-10-29T12:00:00+01:00", 700)
     session.add(Goal(day=date(2026, 10, 29), kcal=1800, protein=170, carbs=150, fat=60))
     session.flush()

@@ -64,7 +64,7 @@ def build_server(sessions: Sessions = get_session) -> MCPServer:
     def list_entries(first: date, last: date) -> list[schemas.Entry]:
         """Entries of the days first to last, both included, by time.
 
-        A day runs from 04:00 to 04:00 in Europe/Berlin.
+        A day runs from midnight to midnight in Europe/Berlin.
         """
         with sessions() as session:
             return [

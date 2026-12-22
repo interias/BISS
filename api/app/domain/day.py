@@ -1,10 +1,9 @@
-"""Day boundary: Europe/Berlin, entries until 04:00 count towards the previous day."""
+"""Day boundary: a day is the calendar day in Europe/Berlin, it starts at midnight."""
 
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 TIMEZONE = ZoneInfo("Europe/Berlin")
-DAY_STARTS_AT = time(4, 0)
 
 
 def to_local(moment: datetime) -> datetime:
@@ -16,7 +15,4 @@ def to_local(moment: datetime) -> datetime:
 
 def day_of(eaten_at: datetime) -> date:
     """Return the day an entry eaten at the given moment belongs to."""
-    local = to_local(eaten_at)
-    if local.time() < DAY_STARTS_AT:
-        return local.date() - timedelta(days=1)
-    return local.date()
+    return to_local(eaten_at).date()
