@@ -1,5 +1,5 @@
 // Calendar days as ISO strings ("2026-11-19"), counted in UTC so no time zone shifts them.
-// The backend decides which day is today (Europe/Berlin, 04:00 boundary, ADR-0003); these
+// The backend decides which day is today (Europe/Berlin, from midnight, ADR-0003); these
 // helpers only step from the days it returns. The words for days live in lib/format.ts.
 
 const toDate = (iso: string) => {
@@ -75,13 +75,11 @@ function berlinWall(instant: number) {
 
 /**
  * The time of an entry backfilled on `day`: that day at the clock time of now in Berlin, as
- * an entry now would have. Before 04:00 an entry counts to the day before, so the clock time
- * goes on the next calendar day and the backend maps it back to `day` (SPEC 4).
+ * an entry now would have (SPEC 4).
  */
 export function backfillEatenAt(day: string, now = new Date()) {
   const clock = new Date(berlinWall(now.getTime()));
-  const target = clock.getUTCHours() < 4 ? addDays(day, 1) : day;
-  const date = toDate(target);
+  const date = toDate(day);
   const wall = Date.UTC(
     date.getUTCFullYear(),
     date.getUTCMonth(),

@@ -5,11 +5,10 @@ import calendar
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, timedelta
 from typing import Literal
 from uuid import UUID
 
-from app.domain.day import to_local
 from app.domain.goals import Goals, Targets
 from app.domain.macros import Macros
 from app.domain.meal import Meal, suggest_meal
@@ -27,8 +26,6 @@ _TIME_OF_MEAL: dict[Meal, TimeOfDay] = {
     Meal.SNACK: "afternoon",
     Meal.DINNER: "evening",
 }
-# Before the day boundary an entry belongs to the evening before, not to the morning.
-_NIGHT_ENDS = time(4, 0)
 
 
 def check_period(start: date, end: date) -> None:
@@ -53,8 +50,6 @@ def previous_period(start: date, end: date) -> tuple[date, date]:
 
 def time_of_day(eaten_at: datetime) -> TimeOfDay:
     """The time of day by local clock time, with the bounds of the meal suggestion."""
-    if to_local(eaten_at).time() < _NIGHT_ENDS:
-        return "evening"
     return _TIME_OF_MEAL[suggest_meal(eaten_at)]
 
 

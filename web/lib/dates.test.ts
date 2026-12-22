@@ -33,7 +33,7 @@ test("a backfilled entry gets its day at the clock time of now in Berlin", () =>
   expect(backfillEatenAt("2026-07-10", new Date("2026-11-19T13:05:30Z"))).toBe("2026-07-10T12:05:30.000Z");
 });
 
-test("before 04:00 the time goes on the next calendar day, which counts to the chosen day", () => {
-  // 02:30 in Berlin: an entry at 02:30 on the 19th counts to the 18th.
-  expect(backfillEatenAt("2026-11-18", new Date("2026-11-20T01:30:00Z"))).toBe("2026-11-19T01:30:00.000Z");
+test("at night the time stays on the chosen day", () => {
+  // 02:30 in Berlin, backfilled on the 18th.
+  expect(backfillEatenAt("2026-11-18", new Date("2026-11-20T01:30:00Z"))).toBe("2026-11-18T01:30:00.000Z");
 });

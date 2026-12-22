@@ -41,9 +41,9 @@ def test_a_period_has_one_to_366_days() -> None:
         ("14:30", "afternoon"),
         ("17:30", "evening"),
         ("23:59", "evening"),
-        # Before the day boundary the night still belongs to the evening.
-        ("00:30", "evening"),
-        ("03:59", "evening"),
+        # After midnight a new day starts with the morning.
+        ("00:00", "morning"),
+        ("03:59", "morning"),
     ],
 )
 def test_time_of_day_by_local_clock_time(clock: str, expected: str) -> None:

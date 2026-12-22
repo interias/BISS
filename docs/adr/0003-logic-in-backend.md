@@ -7,7 +7,7 @@ Später soll eine Flutter-App dieselben Abläufe bieten. Doppelte Logik in zwei 
 
 ## Entscheidung
 Das Backend entscheidet:
-- Mahlzeit-Vorschlag, Tagesgrenze (04:00 Uhr), Standardportion
+- Mahlzeit-Vorschlag, Tagesgrenze (00:00 Uhr, bis 22.12.2026: 04:00 Uhr), Standardportion
 - Makro-Berechnung des Eintrags, Suche und Ranking
 - Barcode-Normalisierung, Validierung der Nährwerte (Atwater) und Herkunftswechsel einer Portion
 

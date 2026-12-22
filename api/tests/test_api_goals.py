@@ -44,7 +44,7 @@ def test_stored_default_applies_from_today_with_carbs_as_the_remainder(
 
 
 def test_today_follows_the_day_boundary(client: TestClient) -> None:
-    at("2026-10-29T03:30:00+01:00")  # still the 28th
+    at("2026-10-28T23:59:00+01:00")  # still the 28th
     assert client.put("/api/v1/goals/default", json=DEFAULT_IN).json()["valid_from"] == DAY
 
 

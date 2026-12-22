@@ -5,7 +5,7 @@ import { countTaps, Entries, findFood, tab } from "./helpers";
 
 // Review of earlier days, statistics and settings (ADR-0015) with the tap budgets of SPEC 1:
 // yesterday = 1, a day of the same month = Datum + 1, back to today = 1, Statistik = 1,
-// Einstellungen = 1. The backend's today decides the days (04:00 boundary).
+// Einstellungen = 1. The backend's today decides the days (from midnight).
 
 type Goal = { kcal: number; protein: number; carbs: number; fat: number };
 

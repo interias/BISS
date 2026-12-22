@@ -256,7 +256,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (response.status === 204 ? undefined : await response.json()) as T;
 }
 
-/** The current day; the backend resolves "today" with the 04:00 boundary. */
+/** The current day; the backend resolves "today" (Europe/Berlin). */
 export const getToday = () => request<Day>("/days/today");
 /** Any day by its date, with the goal that applied on it. */
 export const getDay = (date: string) => request<Day>(`/days/${date}`);

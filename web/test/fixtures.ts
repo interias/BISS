@@ -632,7 +632,7 @@ export function fakeApi({
       return json(entry, 201);
     }
     if (url === "/api/v1/entries" && method === "POST") {
-      // A backfilled entry lands on the day of its time (none of the fake's are before 04:00).
+      // A backfilled entry lands on the day of its time.
       const entry = {
         ...bananaEntry,
         id: 100 + calls.length,

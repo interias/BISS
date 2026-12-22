@@ -81,7 +81,7 @@ Layout, Farben, Schriften und Abläufe folgen dem Prototyp. Die Design-Tokens au
   - **Nährstoffe im Schnitt:** Eiweiß, Kohlenhydrate, Fett als Balken bis 130 % des Ziels mit Marke beim Ziel, je „An 5 von 7 Tagen im Zielbereich“.
   - **Erfasste Tage:** in der Woche sieben Ringe, im Monat der Kalender mit Ringen. Ein Tipp öffnet den Tag. Es gibt keinen Serienzähler.
   - **Nach Wochentag** (nur im Monat): Schnitt je Wochentag als Balken.
-  - **Nach Tageszeit:** Anteil der kcal morgens, mittags, nachmittags und abends, mit den Grenzen der Mahlzeit-Vorschläge (Abschnitt 4). Einträge zwischen 00:00 und 04:00 Uhr gehören zum Vortag und zählen als abends.
+  - **Nach Tageszeit:** Anteil der kcal morgens, mittags, nachmittags und abends, mit den Grenzen der Mahlzeit-Vorschläge (Abschnitt 4).
   - **Am häufigsten:** die fünf Lebensmittel und Gerichte mit den meisten Einträgen, je Anzahl und kcal.
   - Über dem Ziel wird nichts rot. Die Farben sind die der Tagesbilanz.
 - **Einstellungen** (Reiter, [ADR-0015](adr/0015-review-and-stats.md)):
@@ -205,7 +205,7 @@ PostgreSQL 18 ([ADR-0001](adr/0001-postgres.md)). Alle Nährwerte gelten je 100 
 
 Regeln:
 
-- **Tag und Mahlzeit:** Zeitzone `Europe/Berlin`. Ein Eintrag bis 04:00 Uhr zählt zum Vortag. Ohne Angabe schlägt das Backend die Mahlzeit nach Uhrzeit vor: < 10:30 Frühstück, < 14:30 Mittag, < 17:30 Snack, sonst Abend.
+- **Tag und Mahlzeit:** Zeitzone `Europe/Berlin`. Ein Tag beginnt um 00:00 Uhr. Ohne Angabe schlägt das Backend die Mahlzeit nach Uhrzeit vor: < 10:30 Frühstück, < 14:30 Mittag, < 17:30 Snack, sonst Abend.
 - **Ziel eines Tages:** sein Tagesziel, sonst das Standardziel mit dem neuesten `valid_from` bis zu diesem Tag, sonst die Standardziele aus `.env`. Eine Änderung in den Einstellungen schreibt ein Standardziel mit `valid_from` = heute, ein Standardziel von heute wird ersetzt. Vorgegeben sind dabei kcal, Eiweiß und Fett; das Backend speichert die Kohlenhydrate als `(kcal − 4·Eiweiß − 9·Fett) ÷ 4` ungerundet und lehnt einen Wert unter 0 ab (422). Tagesziele der Fitness-App bleiben, wie sie gesendet werden. Frühere Tage ändern sich nie. Die Migration gibt einem bestehenden Standardziel den ersten Tag mit Eintrag als `valid_from`.
 - **Zielbereich:** Ein Wert liegt darin, wenn `|Ist − Ziel| ≤ tolerance × Ziel`, je Wert für sich und mit dem Ziel des Tages.
 - **Statistik:** Es zählen abgeschlossene Tage (vor heute) mit mindestens einem Eintrag. Schnitte sind Summen geteilt durch diese Tage, ebenso das Ziel im Schnitt. Eine Woche läuft von Montag bis Sonntag, ein Monat ist ein Kalendermonat. Verglichen wird mit dem Zeitraum gleicher Art davor, wenn er erfasste Tage hat.

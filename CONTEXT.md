@@ -13,7 +13,7 @@ Fachbegriffe von BISS. Im Code gilt der englische Bezeichner.
 | Eintrag | `entry` | Gegessene Menge eines Lebensmittels mit Mahlzeit, Zeitpunkt und Makro-Snapshot |
 | Mahlzeit | `meal` | `breakfast`, `lunch`, `snack`, `dinner` (Frühstück, Mittag, Snack, Abend). Das Backend setzt sie nach Uhrzeit; die App zeigt sie nicht |
 | Tagebuch | `rows` | Einträge und Gerichte eines Tages als eine Liste, neueste zuerst |
-| Tag | `day` | Kalendertag in Europe/Berlin. Ein Eintrag bis 04:00 Uhr zählt zum Vortag |
+| Tag | `day` | Kalendertag in Europe/Berlin, er beginnt um 00:00 Uhr |
 | Tagesbilanz | `day summary` | Summe von kcal, Eiweiß, KH und Fett eines Tages gegen die Ziele |
 | Tagesziel | `goal` | Sollwerte eines einzelnen Tages, etwa von der Fitness-App gesetzt; geht dem Standardziel vor |
 | Standardziel | `goal.valid_from` | Sollwerte ab einem Tag. Eine Änderung in den Einstellungen gilt ab heute, frühere Tage behalten ihr Ziel |

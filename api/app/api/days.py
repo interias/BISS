@@ -22,6 +22,6 @@ def get_days(period: PeriodDep, session: SessionDep) -> schemas.DayRange:
 def get_day(day: Literal["today"] | date, session: SessionDep, now: NowDep) -> schemas.Day:
     """Day summary: totals, goals, entries by meal and the meal suggested now.
 
-    `today` resolves to the current day with the 04:00 boundary; the answer carries the date.
+    `today` resolves to the current day in Europe/Berlin; the answer carries the date.
     """
     return convert.day(day_summary(session, day_of(now) if day == "today" else day, now=now))
